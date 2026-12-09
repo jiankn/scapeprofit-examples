@@ -1,11 +1,11 @@
 {
   "name": "scapeprofit-examples",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reproducible Old School RuneScape account, market and combat calculation examples",
   "type": "module",
   "exports": "./examples.mjs",
   "bin": {"scapeprofit-examples": "./cli.mjs"},
-  "files": ["examples.mjs", "cli.mjs", "fixtures/scenarios.json"],
+  "files": ["examples.mjs", "cli.mjs", "fixtures/scenarios.json", "fixtures/planning.json"],
   "engines": {"node": ">=22"},
   "scripts": {"test": "node --test"},
   "homepage": "https://scapeprofit.com/",

@@ -1,0 +1,8 @@
+[
+  {"id":"rarity-goal","model":"confidence","input":{"denominator":500,"confidence":0.9}},
+  {"id":"phase-a","model":"combat-windows","input":{"accuracy":0.5,"meanSuccessfulHit":20,"ticks":4,"firstAttackTicks":0,"windows":[8,5,2]}},
+  {"id":"phase-b","model":"combat-windows","input":{"accuracy":0.65,"meanSuccessfulHit":20,"ticks":5,"firstAttackTicks":0,"windows":[8,5,2]}},
+  {"id":"hourly-target","model":"profit-target","input":{"inputs":[{"price":400,"quantity":2}],"outputs":[{"price":1000,"quantity":1}],"targetGp":60000}},
+  {"id":"normal-sale","model":"ge-tax","input":{"buy":250000000}},
+  {"id":"exempt-sale","model":"ge-tax","input":{"buy":250000000,"exempt":true}}
+]

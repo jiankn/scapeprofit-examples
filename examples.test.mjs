@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { breakEvenSale, dryStreak, evaluateScenarios, exchangeTax, hourlyProfit } from './examples.mjs';
+import {
+  attemptsForConfidence, batchesForTarget, breakEvenSale, damageInWindows,
+  dryStreak, evaluateScenarios, exchangeTax, hourlyProfit,
+} from './examples.mjs';
 
 test('published fixtures match the guide', async () => {
   const fixture = JSON.parse(await readFile(new URL('./fixtures/scenarios.json', import.meta.url), 'utf8'));
@@ -31,4 +34,28 @@ test('drop and model input boundaries', () => {
   assert.deepEqual(dryStreak({ attempts: 1, denominator: 1 }), { noDrop: 0, atLeastOne: 1 });
   assert.throws(() => dryStreak({ attempts: 1, denominator: 0 }), RangeError);
   assert.throws(() => hourlyProfit({ inputs: [{ price: -1, quantity: 1 }], outputs: [], batches: 1 }), RangeError);
+});
+
+test('planning fixture has reproducible output', async () => {
+  const fixture = JSON.parse(await readFile(new URL('./fixtures/planning.json', import.meta.url), 'utf8'));
+  const report = evaluateScenarios(fixture);
+  assert.equal(report['rarity-goal'], 1151);
+  assert.deepEqual(report['phase-a'].map(window => window.attacks), [2, 2, 1]);
+  assert.deepEqual(report['phase-b'].map(window => window.attacks), [2, 1, 1]);
+  assert.equal(report['hourly-target'], '334');
+  assert.equal(report['normal-sale'], 255_000_000);
+  assert.equal(report['exempt-sale'], 250_000_000);
+});
+
+test('planning boundaries preserve exact goals and empty windows', () => {
+  assert.equal(attemptsForConfidence({ denominator: 2, confidence: 0.875 }), 3);
+  assert.equal(attemptsForConfidence({ denominator: 500, confidence: 1 }), null);
+  assert.equal(attemptsForConfidence({ denominator: 1, confidence: 1 }), 1);
+  assert.deepEqual(damageInWindows({
+    windows: [0, 3, 4], ticks: 4, firstAttackTicks: 3, accuracy: 1, meanSuccessfulHit: 10,
+  }), [
+    { attacks: 0, expectedDamage: 0 }, { attacks: 0, expectedDamage: 0 },
+    { attacks: 1, expectedDamage: 10 },
+  ]);
+  assert.equal(batchesForTarget({ targetGp: 1, inputs: [], outputs: [] }), null);
 });

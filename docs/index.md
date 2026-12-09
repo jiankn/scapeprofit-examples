@@ -18,6 +18,9 @@ The output keys identify scenarios. Each scenario provides an `id`, a
 returns an error before writing a report when an input cannot be processed.
 Check a formula change with `npm test`.
 
+For inverse goals such as required attempts, required throughput, and
+phase-limited combat, use the [v0.2.0 planning workflows](planning-releases.md).
+
 | Goal | Worked example |
 |---|---|
 | Compare XP when one skill was previously unranked | [Account snapshots](account-snapshots.md) |

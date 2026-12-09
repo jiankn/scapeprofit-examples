@@ -8,3 +8,11 @@ nav:
   - Drop streaks: drop-streaks.md
   - Sustained DPS: sustained-dps.md
   - GE break-even: ge-break-even.md
+  - Planning workflows:
+      - Release and reproduce a calculation: planning-releases.md
+      - Prepare a shareable fixture: share-test-fixture.md
+      - Read the missing-skill case: ranked-xp-gaps.md
+      - Find your throughput target: throughput-target.md
+      - Plan attempts for a drop goal: drop-confidence.md
+      - Compare short combat phases: combat-windows.md
+      - Check a fee rule at its boundaries: fee-boundaries.md
