@@ -1,0 +1,25 @@
+[
+  {
+    "id": "account-delta", "model": "account",
+    "input": {
+      "before": {"skills": [{"name": "Fishing", "rank": 1200, "xp": 210000}, {"name": "Sailing", "rank": -1, "xp": -1}]},
+      "after": {"skills": [{"name": "Fishing", "rank": 1196, "xp": 220000}, {"name": "Sailing", "rank": 6500, "xp": 1500}]}
+    }
+  },
+  {
+    "id": "drop-500", "model": "dry",
+    "input": {"attempts": 500, "denominator": 500}
+  },
+  {
+    "id": "four-tick-dps", "model": "dps",
+    "input": {"accuracy": 0.6, "meanSuccessfulHit": 16, "ticks": 4}
+  },
+  {
+    "id": "break-even-1000", "model": "ge-tax",
+    "input": {"buy": 1000}
+  },
+  {
+    "id": "hypothetical-batch", "model": "money-making",
+    "input": {"inputs": [{"price": 400, "quantity": 2}], "outputs": [{"price": 1000, "quantity": 1}], "batches": 360}
+  }
+]

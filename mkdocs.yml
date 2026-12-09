@@ -1,0 +1,10 @@
+site_name: ScapeProfit Worked Examples
+site_url: https://jiankn.github.io/scapeprofit-examples/
+repo_url: https://github.com/jiankn/scapeprofit-examples
+nav:
+  - Overview: index.md
+  - Account snapshots: account-snapshots.md
+  - GP per hour: gp-per-hour.md
+  - Drop streaks: drop-streaks.md
+  - Sustained DPS: sustained-dps.md
+  - GE break-even: ge-break-even.md
