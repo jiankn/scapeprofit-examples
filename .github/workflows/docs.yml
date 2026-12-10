@@ -30,6 +30,11 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $report.'break-even-1000' -ne 1020) {
             throw 'Packaged CLI failed its smoke test'
           }
+          $installed = 'dist/install/node_modules/scapeprofit-examples'
+          $validation = node "$installed/cli.mjs" "$installed/fixtures/validation.json" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $validation.'purchase-ceiling' -ne 929) {
+            throw 'Packaged validation fixture did not produce the expected purchase ceiling'
+          }
 
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -16,3 +16,11 @@ nav:
       - Plan attempts for a drop goal: drop-confidence.md
       - Compare short combat phases: combat-windows.md
       - Check a fee rule at its boundaries: fee-boundaries.md
+  - Validation workflows:
+      - Save a reproducible baseline: replay-baseline.md
+      - Run fixture checks in CI: ci-fixture-checks.md
+      - Forecast XP from a timed session: xp-rate-forecast.md
+      - Stress-test recipe quotes: recipe-quote-risk.md
+      - Combine independent reward pools: mixed-reward-pools.md
+      - Measure damage over elapsed time: observed-damage.md
+      - Set a maximum purchase price: maximum-entry-price.md

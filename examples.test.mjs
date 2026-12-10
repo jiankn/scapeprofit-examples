@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
   attemptsForConfidence, batchesForTarget, breakEvenSale, damageInWindows,
-  dryStreak, evaluateScenarios, exchangeTax, hourlyProfit,
+  dryStreak, evaluateScenarios, exchangeTax, hourlyProfit, maxBuyForProfit,
+  mixedDropOdds, observedDamage, xpEta,
 } from './examples.mjs';
 
 test('published fixtures match the guide', async () => {
@@ -58,4 +59,26 @@ test('planning boundaries preserve exact goals and empty windows', () => {
     { attacks: 1, expectedDamage: 10 },
   ]);
   assert.equal(batchesForTarget({ targetGp: 1, inputs: [], outputs: [] }), null);
+});
+
+test('validation input gives the versioned report results', async () => {
+  const fixture = JSON.parse(await readFile(new URL('./fixtures/validation.json', import.meta.url), 'utf8'));
+  const report = evaluateScenarios(fixture);
+  assert.deepEqual(report['skill-forecast'], { remainingXp: 60_000, projectedHours: 3 });
+  assert.ok(Math.abs(report['two-reward-pools'].noDrop - 0.28125) < 1e-12);
+  assert.ok(Math.abs(report['two-reward-pools'].atLeastOne - 0.71875) < 1e-12);
+  assert.deepEqual(report['encounter-observed'], { totalDamage: 36, elapsedTicks: 20, damagePerSecond: 3 });
+  assert.equal(report['purchase-ceiling'], 929);
+  assert.deepEqual(report['recipe-quote-risk'].map(row => row.perHourGp), ['54000', '21600', '-8400']);
+});
+
+test('validation functions honor zero, excluded and infeasible cases', () => {
+  assert.deepEqual(mixedDropOdds({ rollGroups: [{ attempts: 0, denominator: 1 }] }), { noDrop: 1, atLeastOne: 0 });
+  assert.deepEqual(mixedDropOdds({ rollGroups: [{ attempts: 1, denominator: 1 }] }), { noDrop: 0, atLeastOne: 1 });
+  assert.equal(maxBuyForProfit({ sell: 50, minimumProfit: 50 }), null);
+  assert.equal(maxBuyForProfit({ sell: 50, minimumProfit: 50, exempt: true }), 0);
+  assert.throws(() => observedDamage({ elapsedTicks: 3, damageEvents: [{ tick: 3, hit: 1 }] }), RangeError);
+  assert.deepEqual(xpEta({
+    currentXp: 10, targetXp: 20, observedXp: 0, observedMinutes: 5,
+  }), { remainingXp: 10, projectedHours: null });
 });

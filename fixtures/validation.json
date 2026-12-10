@@ -1,0 +1,11 @@
+[
+  {"id":"skill-forecast","model":"xp-eta","input":{"currentXp":220000,"targetXp":280000,"observedXp":10000,"observedMinutes":30}},
+  {"id":"two-reward-pools","model":"mixed-drops","input":{"rollGroups":[{"attempts":2,"denominator":4},{"attempts":1,"denominator":2}]}},
+  {"id":"encounter-observed","model":"observed-damage","input":{"elapsedTicks":20,"damageEvents":[{"tick":0,"hit":20},{"tick":5,"hit":0},{"tick":10,"hit":16}]}},
+  {"id":"purchase-ceiling","model":"max-buy","input":{"sell":1050,"minimumProfit":100}},
+  {"id":"recipe-quote-risk","model":"quote-sets","input":{"batches":300,"quoteSets":[
+    {"label":"base","inputs":[{"price":400,"quantity":2}],"outputs":[{"price":1000,"quantity":1}]},
+    {"label":"tighter","inputs":[{"price":425,"quantity":2}],"outputs":[{"price":940,"quantity":1}]},
+    {"label":"loss","inputs":[{"price":475,"quantity":2}],"outputs":[{"price":940,"quantity":1}]}
+  ]}}
+]

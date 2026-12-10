@@ -21,6 +21,9 @@ Check a formula change with `npm test`.
 For inverse goals such as required attempts, required throughput, and
 phase-limited combat, use the [v0.2.0 planning workflows](planning-releases.md).
 
+The [v0.3.0 validation workflows](replay-baseline.md) add observed XP and
+damage rates, mixed reward pools, alternative market quotes and purchase limits.
+
 | Goal | Worked example |
 |---|---|
 | Compare XP when one skill was previously unranked | [Account snapshots](account-snapshots.md) |
